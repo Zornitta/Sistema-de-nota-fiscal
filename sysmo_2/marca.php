@@ -31,5 +31,6 @@
     $marca3 = new Marca("Perdigão");
     $marca4 = new Marca("Seara");
     $marca5 = new Marca("Coca-Cola");
+    $marca6 = new Marca("Zapelini");
 
 ?>

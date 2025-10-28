@@ -3,7 +3,7 @@ require_once("marca.php");
 require_once("pessoa.php");
 require_once("departamento.php");
 require_once("categoria.php");
-require_once("Origem.php");
+require_once("OrigemProduto.php");
 require_once("TributacaoICMS.php");
 
     class Produto{
@@ -74,14 +74,14 @@ require_once("TributacaoICMS.php");
             foreach($this->getFornecedores() as $pessoa){
                 echo $pessoa->getNome()."; ";
             }
-            echo "<br> Situação: ".($this->getSituacao() ? "Ativo" : "Inativo").
-            "<br> Data Cadastro: ".$this->getDataCadastro()->format('d/m/Y H:i:s').
+            echo "<br> Data Cadastro: ".$this->getDataCadastro()->format('d/m/Y H:i:s').
             "<br> Departamento: ".$this->getDepartamento()->getDescricao().
             "<br> Categoria: ".$this->getCategoria()->getDescricao().
             "<br> Preço de Venda: R$ ".number_format($this->getPrecoVenda(),2,",",".").
             "<br> Margem: ".number_format($this->getMargem(),2,",",".")."%".
             "<br> Origem: ". $this->origem->getCodigo() . ", " . $this->getOrigem()->getDescricao().
-            "<br> Tributação ICMS: ". $this->tributacaoICMS->getCodigo() .", " . $this->getTributacaoICMS()->getDescricao()."<br>";
+            "<br> Tributação ICMS: ". $this->tributacaoICMS->getCodigo() .", " . $this->getTributacaoICMS()->getDescricao()."<br>".
+            "<br> Situação: ".($this->getSituacao() ? "Ativo" : "Inativo");
         }
 
         // ------------- GET | SET -------------------
@@ -191,7 +191,7 @@ require_once("TributacaoICMS.php");
         // --------------- FIM DO GET|SET ----------------------
 }
 
-    $produto = new Produto("78949000100120","Linguiça Toscana Defumada Zapelini 1kg", $marca,1,"kg",[$pessoa],$departamento,$categoria,25.90,30.0,$origem0,$tributacao0);
+    $produto = new Produto("78949000100120","Linguiça Toscana Defumada Zapelini 1kg", $marca6,1,"kg",[$pessoa],$departamento,$categoria,25.90,30.0,$origem0,$tributacao0);
 
     $produto->mostrarProduto();
 
